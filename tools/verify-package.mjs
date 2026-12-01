@@ -17,6 +17,9 @@ assert.equal(manifest.public, false);
 assert.equal(manifest.licensing.overrides[0].id, manifest.contributions[0].id);
 assert.equal(manifest.licensing.overrides[0].behavior, "AlwaysInclude");
 assert.equal(manifest.publisher, "phuc-apps");
+assert.match(manifest.links.support.uri, /^https:\/\/github\.com\/tanphuccgl\/release-notes-loom\/issues$/);
+assert.match(manifest.links.privacypolicy.uri, /^https:\/\/github\.com\/tanphuccgl\/release-notes-loom\/blob\/main\/privacy\.md$/);
+assert.match(manifest.links.license.uri, /^https:\/\/github\.com\/tanphuccgl\/release-notes-loom\/blob\/main\/eula\.md$/);
 
 for (const [plan, cents] of [["week", 199], ["year", 999], ["lifetime", 1999]]) {
   assert.equal(billing.plans[plan].cents, cents);
@@ -44,7 +47,10 @@ for (const expected of [
   "Microsoft.VisualStudio.Services.Content.Details",
   "Microsoft.VisualStudio.Services.Content.Pricing",
   "Microsoft.VisualStudio.Services.Content.License",
-  "Microsoft.VisualStudio.Services.Screenshots.1"
+  "Microsoft.VisualStudio.Services.Screenshots.1",
+  "Microsoft.VisualStudio.Services.Links.Support",
+  "Microsoft.VisualStudio.Services.Links.Privacypolicy",
+  "Microsoft.VisualStudio.Services.Links.License"
 ]) assert.ok(vsixManifest.includes(expected), `VSIX manifest missing ${expected}`);
 
 const textFiles = archiveEntries.filter((entry) => !entry.startsWith("[") && /\.(?:js|json|html|md|xml|vsomanifest|vsixmanifest)$/.test(entry));
