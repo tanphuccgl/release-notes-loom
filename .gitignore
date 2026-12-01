@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.private/
+reports/
+test-results/
+tools/polar-setup.mjs
+tools/chrome-owned-tab.applescript
+test/live-license-runner.mjs
+

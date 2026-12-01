@@ -1,0 +1,68 @@
+{
+  "manifestVersion": 1,
+  "id": "release-notes-loom",
+  "name": "Release Notes Loom",
+  "version": "1.0.0",
+  "publisher": "phuc-apps",
+  "description": "Turn completed Azure Boards work items into editable Markdown release notes without changing project data.",
+  "public": false,
+  "categories": ["Azure Boards"],
+  "galleryFlags": ["Paid"],
+  "tags": [
+    "__BYOLENFORCED",
+    "release notes",
+    "Azure Boards",
+    "work items",
+    "markdown"
+  ],
+  "targets": [
+    { "id": "Microsoft.VisualStudio.Services" }
+  ],
+  "demands": ["environment/cloud", "api-version/7.0"],
+  "scopes": ["vso.work"],
+  "icons": { "default": "assets/icon.png" },
+  "branding": { "color": "#17233b", "theme": "dark" },
+  "screenshots": [
+    { "path": "assets/screenshot-main.png" },
+    { "path": "assets/screenshot-pro.png" }
+  ],
+  "content": {
+    "details": { "path": "overview.md" },
+    "pricing": { "path": "pricing.md" },
+    "license": { "path": "eula.md" },
+    "privacypolicy": { "path": "privacy.md" },
+    "support": { "path": "support.md" }
+  },
+  "links": {
+    "getstarted": { "uri": "https://github.com/tanphuccgl/release-notes-loom#release-notes-loom" },
+    "support": { "uri": "https://github.com/tanphuccgl/release-notes-loom/issues" },
+    "license": { "uri": "https://github.com/tanphuccgl/release-notes-loom/blob/main/eula.md" },
+    "privacypolicy": { "uri": "https://github.com/tanphuccgl/release-notes-loom/blob/main/privacy.md" }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/tanphuccgl/release-notes-loom"
+  },
+  "licensing": {
+    "overrides": [
+      { "id": "release-notes-hub", "behavior": "AlwaysInclude" }
+    ]
+  },
+  "contributions": [
+    {
+      "id": "release-notes-hub",
+      "type": "ms.vss-web.hub",
+      "targets": ["ms.vss-work-web.work-hub-group"],
+      "properties": {
+        "name": "Release Notes Loom",
+        "order": 100,
+        "uri": "src/index.html"
+      }
+    }
+  ],
+  "files": [
+    { "path": "src", "addressable": true },
+    { "path": "lib", "addressable": true },
+    { "path": "billing-config.json", "addressable": true }
+  ]
+}

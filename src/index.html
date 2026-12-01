@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Notes Loom</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Azure Boards utility</p>
+        <h1>Release Notes Loom</h1>
+        <p class="subtitle">Weave completed work items into clean, editable Markdown.</p>
+      </div>
+      <div class="heroMeta">
+        <span id="tierBadge" class="badge">Free core</span>
+        <button id="upgrade" class="button secondary">Plans &amp; license</button>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Release notes controls">
+      <article class="panel controls">
+        <div class="panelHeading">
+          <div><span class="step">1</span><h2>Choose completed work</h2></div>
+          <span class="projectPill">Project: <strong id="projectName">Loading…</strong></span>
+        </div>
+        <label>Release title<input id="title" value="Release notes" maxlength="100"></label>
+        <div class="rangeButtons" aria-label="Date range presets">
+          <button class="chip" data-days="7" type="button">Last 7 days</button>
+          <button class="chip" data-days="30" type="button">Last 30 days</button>
+        </div>
+        <div class="twoCols">
+          <label>Start date<input id="startDate" type="date"></label>
+          <label>End date<input id="endDate" type="date"></label>
+        </div>
+        <fieldset id="customFields">
+          <legend>Pro filters</legend>
+          <label>Work item types <span>comma-separated</span><input id="types" placeholder="Feature, Bug, User Story"></label>
+          <label>Contains tag<input id="tag" placeholder="release-candidate"></label>
+        </fieldset>
+        <div class="actionRow">
+          <button id="generate" class="button primary">Generate release notes</button>
+          <button id="savePreset" class="button ghost">Save preset</button>
+        </div>
+      </article>
+
+      <article class="panel editorPanel">
+        <div class="panelHeading">
+          <div><span class="step">2</span><h2>Edit and export</h2></div>
+          <span class="countPill"><strong id="count">0</strong> items</span>
+        </div>
+        <textarea id="markdown" spellcheck="false" aria-label="Generated Markdown"># Release notes
+
+Choose a date range, then generate your notes.
+</textarea>
+        <div class="actionRow wrap">
+          <button id="copy" class="button primary">Copy Markdown</button>
+          <button id="downloadMd" class="button secondary">Download .md</button>
+          <button id="exportCsv" class="button ghost">Export audit CSV</button>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <p id="status" role="status">Loading extension…</p>
+      <p>Read-only access · no analytics · no work item changes</p>
+    </footer>
+  </main>
+
+  <dialog id="licenseDialog">
+    <div class="dialogHead">
+      <div><p class="eyebrow">Optional upgrade</p><h2>Release Notes Loom Pro</h2></div>
+      <button id="closeDialog" class="iconButton" aria-label="Close">×</button>
+    </div>
+    <p>Custom ranges and filters, 10 local presets, and audit CSV. Plans bill immediately; <strong>there is no free trial</strong>.</p>
+    <div class="plans">
+      <a data-plan="week" target="_blank" rel="noopener noreferrer"><strong>Weekly</strong><span>$1.99 / week</span></a>
+      <a data-plan="year" target="_blank" rel="noopener noreferrer"><strong>Yearly</strong><span>$9.99 / year</span></a>
+      <a data-plan="lifetime" target="_blank" rel="noopener noreferrer"><strong>Lifetime</strong><span>$19.99 once</span></a>
+    </div>
+    <hr>
+    <label>Polar license key<input id="licenseKey" type="password" autocomplete="off" placeholder="Paste license key"></label>
+    <label class="consent"><input id="consent" type="checkbox"> Send this key, a random installation label, and activation ID to Polar for verification. Project content is never sent.</label>
+    <div class="actionRow">
+      <button id="activate" class="button primary">Activate license</button>
+      <button id="deactivate" class="button ghost" hidden>Deactivate this browser</button>
+    </div>
+  </dialog>
+
+  <script src="../lib/require.js"></script>
+  <script src="core.js"></script>
+  <script src="license.js"></script>
+  <script src="app.js"></script>
+  <script src="bootstrap.js"></script>
+</body>
+</html>
+

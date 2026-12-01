@@ -1,0 +1,25 @@
+{
+  "name": "release-notes-loom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Create editable Markdown release notes from completed Azure Boards work items.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:ui": "node test/ui-runner.mjs",
+    "test:all": "npm test && npm run test:ui",
+    "assets": "python3 tools/make-assets.py",
+    "package": "mkdir -p dist && tfx extension create --manifest-globs vss-extension.json --output-path dist/release-notes-loom-1.0.0.vsix",
+    "verify": "node tools/verify-package.mjs"
+  },
+  "keywords": ["azure-devops", "azure-boards", "release-notes"],
+  "author": "Levi Extensions",
+  "license": "SEE LICENSE IN eula.md",
+  "dependencies": {
+    "azure-devops-extension-sdk": "^4.2.0",
+    "requirejs": "^2.3.8"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0",
+    "tfx-cli": "^0.22.3"
+  }
+}
